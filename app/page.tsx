@@ -1,0 +1,575 @@
+"use client";
+import { useState, useEffect, useRef } from "react";
+import {
+  Activity,
+  Search,
+  ChartNoAxesColumnIncreasing,
+  BookOpen,
+  SlidersHorizontal,
+  TrendingUp,
+  TrendingDown,
+  RefreshCw,
+  ChartSpline,
+  Layers,
+  X,
+  ArrowUpRight,
+  ArrowDownRight,
+} from "lucide-react";
+import { predict, pivots } from "./model";
+const stocks: Record<string, string> = {
+  AXISBANK: "Axis Bank",
+  TATASTEEL: "Tata Steel",
+  ICICIBANK: "ICICI Bank",
+  TECHM: "Tech Mahindra",
+  FEDERALBNK: "Federal Bank",
+};
+type Quote = {
+  symbol: string;
+  name: string;
+  source: string;
+  rows: [string, number][];
+};
+const money = (p: number) =>
+  "₹" +
+  p.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+const date = (s: string, full = false) =>
+  new Date(s).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: full ? "numeric" : undefined,
+    timeZone: "UTC",
+  });
+export default function Home() {
+  const [quote, set] = useState<Quote>(),
+    [busy, loading] = useState(false),
+    [error, warn] = useState(""),
+    [input, write] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  async function load(symbol: string) {
+    loading(true);
+    warn("");
+    try {
+      const res = await fetch(
+        "/api/quote?symbol=" + encodeURIComponent(symbol),
+      );
+      if (!res.ok) throw Error();
+      const data: Quote = await res.json();
+      predict(
+        data.rows.map((r) => r[1]),
+        20,
+        data.rows.map((r) => r[0]),
+      );
+      set({ ...data, symbol });
+      write("");
+    } catch {
+      warn(
+        "No usable history for " +
+          symbol +
+          ". Check the NSE ticker or choose a sample below.",
+      );
+    } finally {
+      loading(false);
+    }
+  }
+  useEffect(() => {
+    load("AXISBANK");
+  }, []);
+  return (
+    <>
+      <header>
+        <nav>
+          <strong>
+            <ChartNoAxesColumnIncreasing />
+            Trendline
+          </strong>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!busy) load(input.trim().toUpperCase().replace(/\.NS$/, ""));
+            }}
+          >
+            <Search size={18} />
+            <input
+              aria-label="NSE ticker"
+              required
+              placeholder="Search NSE ticker…"
+              value={input}
+              onChange={(e) => write(e.target.value)}
+            />
+            <button disabled={busy}>↵</button>
+          </form>
+          <button onClick={() => dialog.current?.showModal()}>
+            <BookOpen size={17} /> Methodology
+          </button>
+        </nav>
+      </header>
+      <main>
+        {error && <p role="alert">{error}</p>}
+        <div className="tickers">
+          {Object.keys(stocks).map((s) => (
+            <button
+              disabled={busy}
+              key={s}
+              className={quote?.symbol === s ? "active" : ""}
+              onClick={() => load(s)}
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+        {quote ? (
+          <Dashboard
+            key={quote.symbol}
+            q={quote}
+            refresh={() => load(quote.symbol)}
+            busy={busy}
+          />
+        ) : (
+          <p>
+            {busy ? "Loading daily prices…" : "Choose a stock to try again."}
+          </p>
+        )}
+      </main>
+      <dialog ref={dialog}>
+        <button
+          style={{ float: "right" }}
+          aria-label="Close"
+          onClick={() => dialog.current?.close()}
+        >
+          <X />
+        </button>
+        <h2>Forecast methodology</h2>
+        <p>
+          We compare the latest daily close with earlier setups in the same
+          stock using RSI, Bollinger position, relative volatility and 5- and
+          20-close returns. The 40 closest matches by scaled Euclidean distance
+          must have completed their entire forecast window before the latest
+          close.
+        </p>
+        <p>
+          The dotted line is the median at each step after rebasing each match
+          to the starting price. The shaded fan covers the middle 32 of 40
+          outcomes. Up counts strictly higher final closes. Flat outcomes are
+          grouped with down.
+        </p>
+        <p>
+          Matches may overlap. These frequencies are uncalibrated and have no
+          demonstrated trading edge. Price data may have missing sessions and
+          corporate actions. Windows crossing gaps over seven days are excluded
+          from matching.
+        </p>
+        <h3>Chart studies</h3>
+        <p>
+          Bollinger Bands use a 20-close average ± 2 population standard
+          deviations. Wilder’s RSI uses 14 changes with guides at 30 and 70. Dow
+          swings compare closing peaks and troughs confirmed by three closes on
+          either side. This is a single-stock interpretation without index
+          confirmation.
+        </p>
+        <p>
+          Yahoo Finance daily INR closes are cached for an hour. If unavailable,
+          five sample stocks use archived NSE closes from QuickNSEDataFetcher.
+          Samples contain gaps and are for historical exploration only.
+        </p>
+      </dialog>
+    </>
+  );
+}
+function Dashboard({
+  q,
+  refresh,
+  busy,
+}: {
+  q: Quote;
+  refresh: () => void;
+  busy: boolean;
+}) {
+  const [h, horizon] = useState(10),
+    [n, range] = useState(3),
+    [flags, toggle] = useState([true, false, false, false]),
+    [hover, focus] = useState<number | null>(null);
+  const [show, bb, rsi, dow] = flags;
+  const p = q.rows.map((r) => r[1]),
+    dates = q.rows.map((r) => r[0]),
+    last = p.length - 1,
+    price = p[last],
+    change = price - p[last - 1];
+  const { path, indicators } = predict(p, h, dates),
+    end = path[h],
+    up = Math.round(end.up * 200) / 2;
+  const cutoff = new Date(dates[last]);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - n);
+  const start = Math.max(
+      20,
+      dates.findIndex((d) => Date.parse(d) >= cutoff.getTime()),
+    ),
+    values = p.slice(start),
+    studies = indicators.slice(start),
+    m = values.length - 1;
+  const all = values.concat(
+    show ? path.flatMap((d) => [d.hi, d.lo]) : [],
+    bb ? studies.flatMap((d) => [d.low, d.high]) : [],
+  );
+  const min = Math.min(...all),
+    span = Math.max(Math.max(...all) - min, price * 0.002);
+  const W = show ? 770 : 1000,
+    x = (i: number) => (i <= m ? (W * i) / m : W + ((1000 - W) * (i - m)) / h),
+    y = (v: number) => 350 - (315 * (v - min)) / span;
+  const line = (a: number[], offset = 0) =>
+    a.map((v, i) => x(i + offset) + "," + y(v)).join(" ");
+  const swings = pivots(p),
+    highs = swings.filter((a) => a.high),
+    lows = swings.filter((a) => !a.high);
+  function trend(a: typeof swings) {
+    return a.length < 2 ? 0 : Math.sign(p[a.at(-1)!.i] - p[a.at(-2)!.i]);
+  }
+  const direction = trend(highs) + trend(lows);
+  const idx = hover === null ? null : Math.min(hover, m + (show ? h : 0)),
+    point = idx === null ? null : idx <= m ? values[idx] : path[idx - m].mid;
+  return (
+    <>
+      <div className="grid">
+        <section className="chart">
+          <div className="row">
+            <div className={"logo " + q.symbol}>
+              {q.symbol === "AXISBANK" ? "▲" : q.symbol.slice(0, 2)}
+            </div>
+            <div>
+              <h1>{stocks[q.symbol] || q.name || q.symbol}</h1>
+              <small>{q.symbol} · NSE · INR</small>
+            </div>
+            <button
+              className="refresh"
+              aria-label="Reload stock"
+              disabled={busy}
+              onClick={refresh}
+            >
+              <RefreshCw size={16} className={busy ? "spin" : ""} />
+            </button>
+          </div>
+          <small className="asof">
+            {q.source} · {date(dates[last], true)}
+          </small>
+          <div className="row price">
+            {money(price)}
+            <b className={change >= 0 ? "green" : "red"}>
+              {change >= 0 ? <ArrowUpRight /> : <ArrowDownRight />}
+              {money(Math.abs(change))} (
+              {((100 * change) / p[last - 1]).toFixed(2)}%)
+            </b>
+            <small>1D</small>
+          </div>
+          <div className="row toolbar">
+            <div className="ranges">
+              {[1, 3, 6, 12].map((r, i) => (
+                <button
+                  key={r}
+                  className={r === n ? "active" : ""}
+                  disabled={
+                    Date.parse(dates[last]) - Date.parse(dates[20]) <
+                    r * 28 * 86400000
+                  }
+                  onClick={() => range(r)}
+                >
+                  {["1M", "3M", "6M", "1Y"][i]}
+                </button>
+              ))}
+            </div>
+            <button
+              className={show ? "active" : ""}
+              aria-pressed={show}
+              onClick={() => toggle([!show, ...flags.slice(1)])}
+            >
+              <ChartSpline size={17} />
+              Forecast
+            </button>
+          </div>
+          <div
+            className="plot"
+            onPointerLeave={() => focus(null)}
+            onPointerMove={(e) => {
+              const rect = e.currentTarget.getBoundingClientRect(),
+                px = Math.max(0, ((e.clientX - rect.left) * 1000) / rect.width);
+              focus(
+                Math.round(
+                  px <= W ? (px * m) / W : m + ((px - W) * h) / (1000 - W),
+                ),
+              );
+            }}
+          >
+            <svg
+              viewBox="0 0 1000 385"
+              preserveAspectRatio="none"
+              role="img"
+              aria-label="Price history and optional projected closes"
+            >
+              <defs>
+                <linearGradient id="fill" x2="0" y2="1">
+                  <stop stopColor="#11b594" stopOpacity=".24" />
+                  <stop offset="1" stopColor="#11b594" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <path
+                  key={i}
+                  stroke="#e7ebf2"
+                  strokeDasharray="4 4"
+                  d={"M0 " + (35 + 63 * i) + "h1000"}
+                />
+              ))}
+              {show && (
+                <>
+                  <rect
+                    x={W}
+                    width="230"
+                    height="385"
+                    fill="#7356ed"
+                    opacity=".035"
+                  />
+                  <path d="M770 0V385" stroke="#b4a5f3" strokeDasharray="4 5" />
+                  <polygon
+                    points={
+                      line(
+                        path.map((d) => d.hi),
+                        m,
+                      ) +
+                      " " +
+                      line(
+                        path.map((d) => d.lo),
+                        m,
+                      )
+                        .split(" ")
+                        .reverse()
+                        .join(" ")
+                    }
+                    fill="#7955fa"
+                    opacity=".16"
+                  />
+                  <polyline
+                    points={line(
+                      path.map((d) => d.mid),
+                      m,
+                    )}
+                    stroke="#7050e9"
+                    strokeDasharray="2 7"
+                  />
+                </>
+              )}
+              {bb &&
+                (["high", "low", "avg"] as const).map((k) => (
+                  <polyline
+                    key={k}
+                    points={line(studies.map((d) => d[k]))}
+                    stroke={k === "avg" ? "#eea229" : "#518aec"}
+                    style={{ strokeWidth: 1.5 }}
+                  />
+                ))}
+              <polygon
+                points={"0,385 " + line(values) + " " + W + ",385"}
+                fill="url(#fill)"
+              />
+              <polyline points={line(values)} stroke="#009e83" />
+            </svg>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <small
+                className="axis"
+                key={i}
+                style={{ top: (35 + 63 * i) / 3.85 + "%" }}
+              >
+                {(min + (span * (5 - i)) / 5).toFixed(price < 300 ? 2 : 0)}
+              </small>
+            ))}
+            {[0, 1, 2, 3, 4].map((i) => (
+              <small
+                className="date"
+                key={i}
+                style={{ left: (i * W) / 40 + "%" }}
+              >
+                {date(dates[start + Math.round((i * m) / 4)])}
+              </small>
+            ))}
+            {dow &&
+              swings
+                .filter((d) => d.i >= start)
+                .map((d) => (
+                  <b
+                    className="pivot"
+                    key={d.i}
+                    style={{
+                      left: x(d.i - start) / 10 + "%",
+                      top: y(p[d.i]) / 3.85 + "%",
+                    }}
+                  >
+                    {d.high ? "H" : "L"}
+                  </b>
+                ))}
+            <i
+              className="dot"
+              style={{ left: W / 10 + "%", top: y(price) / 3.85 + "%" }}
+            />
+            {show && (
+              <>
+                <i
+                  className="dot purple"
+                  style={{ left: "100%", top: y(end.mid) / 3.85 + "%" }}
+                />
+                <small className="date" style={{ left: "100%" }}>
+                  +{h}
+                </small>
+                <em>Forecast</em>
+              </>
+            )}
+            {idx !== null && point !== null && (
+              <div className="cursor" style={{ left: x(idx) / 10 + "%" }}>
+                <span style={x(idx) > 550 ? { right: 4 } : { left: 4 }}>
+                  {idx <= m
+                    ? date(dates[start + idx], true)
+                    : "Forecast +" + (idx - m)}{" "}
+                  · {money(point)}
+                  {rsi && idx <= m
+                    ? " · RSI " + studies[idx].rsi.toFixed(1)
+                    : ""}
+                </span>
+              </div>
+            )}
+          </div>
+          {rsi && (
+            <div className="rsi">
+              RSI (14) · {studies[m].rsi.toFixed(1)}
+              <svg viewBox="0 0 1000 100" preserveAspectRatio="none">
+                <path
+                  stroke="#b4a5f3"
+                  strokeDasharray="6 4"
+                  d="M0 30H1000M0 70H1000"
+                />
+                <polyline
+                  stroke="#7154eb"
+                  points={studies
+                    .map((d, i) => x(i) + "," + (100 - d.rsi))
+                    .join(" ")}
+                />
+              </svg>
+            </div>
+          )}
+          <div className="legend">
+            <span>Close</span>
+            {show && (
+              <>
+                <span>Median forecast</span>
+                <span>80% range</span>
+              </>
+            )}
+            {bb && <span>Bollinger Bands</span>}
+            {dow && (
+              <strong>
+                {direction === 2
+                  ? "Uptrend"
+                  : direction === -2
+                    ? "Downtrend"
+                    : "Mixed swings"}
+              </strong>
+            )}
+          </div>
+        </section>
+        <aside>
+          <section>
+            <h2>
+              <Activity />
+              Price forecast
+            </h2>
+            <div className="horizon">
+              {[1, 5, 10, 20].map((i) => (
+                <button
+                  key={i}
+                  className={h === i ? "selected" : ""}
+                  onClick={() => horizon(i)}
+                >
+                  +{i}
+                </button>
+              ))}
+            </div>
+            <div className="row odds">
+              <div
+                className="ring"
+                style={{
+                  background: "conic-gradient(#09ae90 " + up + "%,#f37580 0)",
+                }}
+              >
+                <div>
+                  {Math.max(up, 100 - up)}%
+                  <small>
+                    {up === 50 ? "Even" : up > 50 ? "Up" : "Down / flat"}
+                  </small>
+                </div>
+              </div>
+              <div>
+                <b className="green">
+                  <TrendingUp />
+                  Up {up}%
+                </b>
+                <b className="red">
+                  <TrendingDown />
+                  Down / flat {100 - up}%
+                </b>
+              </div>
+            </div>
+            <div className="metric">
+              Median at +{h}
+              <strong>{money(end.mid)}</strong>
+            </div>
+            <div className="metric">
+              80% range
+              <strong>
+                {money(end.lo)} – {money(end.hi)}
+              </strong>
+            </div>
+            <small>
+              Based on 40 similar setups · {h} {h === 1 ? "close" : "closes"}{" "}
+              ahead
+            </small>
+          </section>
+          <section>
+            <h2>
+              <SlidersHorizontal />
+              Indicators
+            </h2>
+            {["Bollinger Bands", "RSI", "Dow swings"].map((s, i) => (
+              <button
+                className="study"
+                role="switch"
+                aria-checked={flags[i + 1]}
+                key={s}
+                onClick={() =>
+                  toggle(flags.map((v, j) => (j === i + 1 ? !v : v)))
+                }
+              >
+                {
+                  [
+                    <Layers key="b" />,
+                    <Activity key="a" />,
+                    <TrendingUp key="t" />,
+                  ][i]
+                }
+                {s}
+                <small>{["20, 2σ", "14", "3 + 3"][i]}</small>
+                <i />
+              </button>
+            ))}
+          </section>
+        </aside>
+      </div>
+      <footer>
+        <span>
+          {q.source} · {date(dates[last], true)}
+          {q.source === "Historical sample"
+            ? " · Yahoo unavailable · Gaps in history"
+            : ""}
+        </span>
+        <span>Historical frequencies only · Not investment advice</span>
+      </footer>
+    </>
+  );
+}

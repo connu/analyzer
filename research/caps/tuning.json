@@ -1,0 +1,134 @@
+{
+  "start": "2019-10-03",
+  "finish": "2021-10-07",
+  "n": 5000,
+  "always": 2815,
+  "trials": [
+    {
+      "features": "ownership",
+      "model": "extra-40",
+      "hits": 2445,
+      "brier": 0.2656772483
+    },
+    {
+      "features": "price",
+      "model": "extra-40",
+      "hits": 2422,
+      "brier": 0.2536341663
+    },
+    {
+      "features": "price",
+      "model": "extra-160",
+      "hits": 2416,
+      "brier": 0.252588352
+    },
+    {
+      "features": "ownership",
+      "model": "hist-15",
+      "hits": 2410,
+      "brier": 0.2678305619
+    },
+    {
+      "features": "context",
+      "model": "logit-0.001",
+      "hits": 2409,
+      "brier": 0.2578504219
+    },
+    {
+      "features": "ownership",
+      "model": "logit-0.001",
+      "hits": 2405,
+      "brier": 0.258298703
+    },
+    {
+      "features": "price",
+      "model": "hist-5",
+      "hits": 2393,
+      "brier": 0.2540068576
+    },
+    {
+      "features": "context",
+      "model": "hist-15",
+      "hits": 2393,
+      "brier": 0.2665019193
+    },
+    {
+      "features": "price",
+      "model": "hist-15",
+      "hits": 2392,
+      "brier": 0.2552516275
+    },
+    {
+      "features": "ownership",
+      "model": "extra-160",
+      "hits": 2390,
+      "brier": 0.2623029855
+    },
+    {
+      "features": "context",
+      "model": "extra-40",
+      "hits": 2380,
+      "brier": 0.262624408
+    },
+    {
+      "features": "price",
+      "model": "blend",
+      "hits": 2375,
+      "brier": 0.2537496498
+    },
+    {
+      "features": "price",
+      "model": "logit-0.001",
+      "hits": 2370,
+      "brier": 0.253407282
+    },
+    {
+      "features": "price",
+      "model": "logit-0.1",
+      "hits": 2362,
+      "brier": 0.2560811066
+    },
+    {
+      "features": "context",
+      "model": "blend",
+      "hits": 2356,
+      "brier": 0.2595045738
+    },
+    {
+      "features": "context",
+      "model": "hist-5",
+      "hits": 2344,
+      "brier": 0.2617436311
+    },
+    {
+      "features": "ownership",
+      "model": "hist-5",
+      "hits": 2337,
+      "brier": 0.2628024807
+    },
+    {
+      "features": "ownership",
+      "model": "blend",
+      "hits": 2321,
+      "brier": 0.2611823128
+    },
+    {
+      "features": "ownership",
+      "model": "logit-0.1",
+      "hits": 2319,
+      "brier": 0.2663131438
+    },
+    {
+      "features": "context",
+      "model": "logit-0.1",
+      "hits": 2317,
+      "brier": 0.2650695036
+    },
+    {
+      "features": "context",
+      "model": "extra-160",
+      "hits": 2304,
+      "brier": 0.2597109377
+    }
+  ]
+}

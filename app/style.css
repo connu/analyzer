@@ -515,3 +515,131 @@ dialog::backdrop {
   font-size: 13px;
   padding-bottom: 6px;
 }
+a {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--violet);
+  text-decoration: none;
+  font-weight: 600;
+}
+a:hover {
+  text-decoration: underline;
+}
+.researchLink {
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #f1eeff;
+}
+.caution {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 0 0 17px;
+  font-size: 13px;
+  color: #66708b;
+}
+.caution b {
+  color: #925414;
+  background: #fff0d8;
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+@media (max-width: 725px) {
+  nav a,
+  nav button {
+    font-size: 12px;
+    padding: 7px 4px;
+  }
+  .researchLink {
+    padding: 8px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav strong {
+    font-size: 18px;
+    gap: 4px;
+  }
+  nav strong svg {
+    width: 27px;
+    height: 27px;
+  }
+  nav button svg {
+    display: none;
+  }
+}
+.upload {
+  white-space: nowrap;
+  font-size: 13px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.stockTools .tickers {
+  min-width: 0;
+}
+.chart h1,
+.recent small {
+  overflow-wrap: anywhere;
+}
+.chart .row > div:not(.logo) {
+  min-width: 0;
+}
+.logo {
+  flex-shrink: 0;
+}
+.recent {
+  margin-top: 18px;
+}
+.recent .row {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.recent p {
+  color: #596480;
+  line-height: 1.5;
+}
+.recent progress {
+  margin-top: 18px;
+  width: 100%;
+  accent-color: var(--violet);
+}
+.cases {
+  overflow: auto;
+  max-height: 370px;
+}
+.cases table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.cases td,
+.cases th {
+  padding: 10px;
+  border-block-end: var(--border);
+}
+.cases th {
+  position: sticky;
+  top: 0;
+  background: #f6f7fb;
+}
+@media (max-width: 650px) {
+  .upload {
+    padding: 4px;
+    font-size: 12px;
+  }
+  .stockTools {
+    gap: 4px;
+  }
+  .chart h1 {
+    font-size: 18px;
+  }
+  .recent {
+    padding: 16px;
+  }
+}

@@ -1,7 +1,12 @@
 "use client";
+import Recent from "./recent";
+import { parseHistory } from "./history";
+import Link from "next/link";
 import { useState, useEffect, useRef, useMemo } from "react";
 import {
   Activity,
+  FlaskConical,
+  Upload,
   Search,
   ChartNoAxesColumnIncreasing,
   BookOpen,
@@ -46,9 +51,37 @@ export default function Home() {
   const [quote, set] = useState<Quote>(),
     [busy, loading] = useState(false),
     [error, warn] = useState(""),
-    [input, write] = useState("");
+    [input, write] = useState(""),
+    [revision, bump] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const importer = useRef<HTMLDialogElement>(null);
+  const [problem, showProblem] = useState("");
+  const latest = useRef(0);
+  async function importFile(file: File) {
+    if (file.size > 1000000) {
+      showProblem("File too large. Use a CSV under 1 MB.");
+      return;
+    }
+    try {
+      const rows = parseHistory(await file.text());
+      predict(
+        rows.map((r) => r[1]),
+        20,
+        rows.map((r) => r[0]),
+      );
+      latest.current++;
+      warn("");
+      write("");
+      loading(false);
+      bump((v) => v + 1);
+      set({ source: "Local CSV", symbol: "CSV", name: file.name, rows });
+      importer.current?.close();
+    } catch (e) {
+      showProblem(e instanceof Error ? e.message : "Could not read this file.");
+    }
+  }
   async function load(symbol: string) {
+    const request = ++latest.current;
     loading(true);
     warn("");
     try {
@@ -62,16 +95,18 @@ export default function Home() {
         20,
         data.rows.map((r) => r[0]),
       );
+      if (request !== latest.current) return;
       set({ ...data, symbol });
       write("");
     } catch {
+      if (request !== latest.current) return;
       warn(
         "No usable history for " +
           symbol +
           ". Check the NSE ticker or choose a sample below.",
       );
     } finally {
-      loading(false);
+      if (request === latest.current) loading(false);
     }
   }
   useEffect(() => {
@@ -101,6 +136,10 @@ export default function Home() {
             />
             <button disabled={busy}>↵</button>
           </form>
+          <Link href="/backtest" className="researchLink">
+            <FlaskConical size={16} />
+            Backtest
+          </Link>
           <button onClick={() => dialog.current?.showModal()}>
             <BookOpen size={17} /> Methodology
           </button>
@@ -108,21 +147,36 @@ export default function Home() {
       </header>
       <main>
         {error && <p role="alert">{error}</p>}
-        <div className="tickers">
-          {Object.keys(stocks).map((s) => (
-            <button
-              disabled={busy}
-              key={s}
-              className={quote?.symbol === s ? "active" : ""}
-              onClick={() => load(s)}
-            >
-              {s}
-            </button>
-          ))}
+        <div className="row stockTools">
+          <div className="tickers">
+            {Object.keys(stocks).map((s) => (
+              <button
+                disabled={busy}
+                key={s}
+                className={quote?.symbol === s ? "active" : ""}
+                onClick={() => load(s)}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+          <button
+            className="upload"
+            onClick={() => {
+              showProblem("");
+              importer.current?.showModal();
+            }}
+          >
+            <Upload size={15} /> Import CSV
+          </button>
+        </div>
+        <div className="caution">
+          <b>Research only</b> The 10-close model scored 51.3% vs 54.3% for
+          always-up. <Link href="/backtest">Replay 1,000 calls →</Link>
         </div>
         {quote ? (
           <Dashboard
-            key={quote.symbol}
+            key={quote.symbol + revision}
             q={quote}
             refresh={() => load(quote.symbol)}
             busy={busy}
@@ -133,6 +187,33 @@ export default function Home() {
           </p>
         )}
       </main>
+      <dialog ref={importer}>
+        <button
+          style={{ float: "right" }}
+          aria-label="Close import"
+          onClick={() => importer.current?.close()}
+        >
+          <X />
+        </button>
+        <h2>Import daily INR prices</h2>
+        <p>
+          Choose a CSV with 130 to 10,000 daily closes for one stock. Use
+          split-adjusted prices, ISO dates and no thousands separators. The file
+          stays in this browser tab.
+        </p>
+        <pre>{"Date,Close\n2025-01-02,1250.40\n2025-01-03,1241.05"}</pre>
+        <input
+          aria-label="Daily prices CSV"
+          type="file"
+          accept=".csv,text/csv"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            e.target.value = "";
+            if (f) void importFile(f);
+          }}
+        />
+        {problem && <p role="alert">{problem}</p>}
+      </dialog>
       <dialog ref={dialog}>
         <button
           style={{ float: "right" }}
@@ -253,9 +334,14 @@ function Dashboard({
             </div>
             <div>
               <h1>{stocks[q.symbol] || q.name || q.symbol}</h1>
-              <small>{q.symbol} · NSE · INR</small>
+              <small>
+                {q.source === "Local CSV"
+                  ? "CSV · INR"
+                  : q.symbol + " · NSE · INR"}
+              </small>
             </div>
             <button
+              style={q.source === "Local CSV" ? { display: "none" } : undefined}
               className="refresh"
               aria-label="Reload stock"
               disabled={busy}
@@ -514,9 +600,7 @@ function Dashboard({
               >
                 <div>
                   {Number(Math.max(up, 100 - up).toFixed(1))}%
-                  <small>
-                    {up === 50 ? "Even" : up > 50 ? "Up" : "Down / flat"}
-                  </small>
+                  <small>{end.up > 0.5 ? "Up" : "Down / flat"}</small>
                 </div>
               </div>
               <div>
@@ -592,6 +676,12 @@ function Dashboard({
           </section>
         </aside>
       </div>
+      <Recent
+        key={h + "-" + q.name + "-" + q.rows[0][0] + "-" + q.rows.length}
+        rows={q.rows}
+        h={h}
+        name={q.symbol}
+      />
       <footer>
         <span>
           {q.source} · {date(dates[last], true)}

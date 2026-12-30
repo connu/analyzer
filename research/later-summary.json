@@ -1,0 +1,377 @@
+{
+  "start": "2023-12-20",
+  "finish": "2025-12-31",
+  "periods": 50,
+  "overall": {
+    "n": 500,
+    "hits": 280,
+    "always": 279,
+    "momentum": 236,
+    "historical": 279,
+    "calledUp": 499,
+    "trueUp": 279,
+    "brier": 0.24877386495910084,
+    "priorBrier": 0.2484242891695781,
+    "logLoss": 0.6907909767618429,
+    "coverage": 0.838,
+    "width": 0.12577837178707993,
+    "mape": 0.03546461083105537,
+    "flatMape": 0.03483446261900477
+  },
+  "low": 0,
+  "high": 0.006000000000000001,
+  "symbols": [
+    {
+      "name": "AXISBANK",
+      "n": 50,
+      "hits": 28,
+      "always": 28,
+      "momentum": 23,
+      "historical": 28,
+      "calledUp": 50,
+      "trueUp": 28,
+      "brier": 0.2476514579933735,
+      "priorBrier": 0.24715685299650642,
+      "logLoss": 0.6884245856669727,
+      "coverage": 0.86,
+      "width": 0.12966405743577616,
+      "mape": 0.03523434870736433,
+      "flatMape": 0.03445089621625669
+    },
+    {
+      "name": "TATASTEEL",
+      "n": 50,
+      "hits": 29,
+      "always": 29,
+      "momentum": 23,
+      "historical": 29,
+      "calledUp": 50,
+      "trueUp": 29,
+      "brier": 0.24205328671989557,
+      "priorBrier": 0.24490864015049715,
+      "logLoss": 0.6770748395708701,
+      "coverage": 0.8,
+      "width": 0.1615973617889408,
+      "mape": 0.04384117747651005,
+      "flatMape": 0.0450532170644746
+    },
+    {
+      "name": "ICICIBANK",
+      "n": 50,
+      "hits": 25,
+      "always": 25,
+      "momentum": 23,
+      "historical": 25,
+      "calledUp": 50,
+      "trueUp": 25,
+      "brier": 0.24596928787450764,
+      "priorBrier": 0.2543594329481323,
+      "logLoss": 0.6849376582096594,
+      "coverage": 0.86,
+      "width": 0.10487139377371657,
+      "mape": 0.02657238196656703,
+      "flatMape": 0.027100824792366654
+    },
+    {
+      "name": "TECHM",
+      "n": 50,
+      "hits": 28,
+      "always": 28,
+      "momentum": 26,
+      "historical": 28,
+      "calledUp": 50,
+      "trueUp": 28,
+      "brier": 0.24979254392198333,
+      "priorBrier": 0.2473891023918302,
+      "logLoss": 0.6928625233004817,
+      "coverage": 0.86,
+      "width": 0.13713382657960074,
+      "mape": 0.03997914700040498,
+      "flatMape": 0.03862348243694857
+    },
+    {
+      "name": "INFY",
+      "n": 50,
+      "hits": 28,
+      "always": 28,
+      "momentum": 24,
+      "historical": 28,
+      "calledUp": 50,
+      "trueUp": 28,
+      "brier": 0.25276088265097163,
+      "priorBrier": 0.2494363208814835,
+      "logLoss": 0.6990097254120293,
+      "coverage": 0.82,
+      "width": 0.13335139194880097,
+      "mape": 0.04040230548244333,
+      "flatMape": 0.03823239109971024
+    },
+    {
+      "name": "ASIANPAINT",
+      "n": 50,
+      "hits": 25,
+      "always": 25,
+      "momentum": 23,
+      "historical": 25,
+      "calledUp": 50,
+      "trueUp": 25,
+      "brier": 0.2585494413237804,
+      "priorBrier": 0.25598574307981725,
+      "logLoss": 0.7104981124209933,
+      "coverage": 0.86,
+      "width": 0.1166504045258127,
+      "mape": 0.03807909418706933,
+      "flatMape": 0.0363957390952246
+    },
+    {
+      "name": "SBIN",
+      "n": 50,
+      "hits": 31,
+      "always": 31,
+      "momentum": 20,
+      "historical": 31,
+      "calledUp": 50,
+      "trueUp": 31,
+      "brier": 0.23761960439356936,
+      "priorBrier": 0.2390097016930932,
+      "logLoss": 0.6681970509313453,
+      "coverage": 0.9,
+      "width": 0.14175331962872684,
+      "mape": 0.03148191992932296,
+      "flatMape": 0.031869596740072954
+    },
+    {
+      "name": "TCS",
+      "n": 50,
+      "hits": 27,
+      "always": 26,
+      "momentum": 24,
+      "historical": 26,
+      "calledUp": 49,
+      "trueUp": 26,
+      "brier": 0.2537731385369122,
+      "priorBrier": 0.2541623219564633,
+      "logLoss": 0.7010233847801746,
+      "coverage": 0.78,
+      "width": 0.10443113832460721,
+      "mape": 0.031802022150856944,
+      "flatMape": 0.03105814121956585
+    },
+    {
+      "name": "RELIANCE",
+      "n": 50,
+      "hits": 31,
+      "always": 31,
+      "momentum": 26,
+      "historical": 31,
+      "calledUp": 50,
+      "trueUp": 31,
+      "brier": 0.24621871864595188,
+      "priorBrier": 0.24140251276538569,
+      "logLoss": 0.685625106636181,
+      "coverage": 0.88,
+      "width": 0.12059325983047012,
+      "mape": 0.03301194072854753,
+      "flatMape": 0.03228663478045363
+    },
+    {
+      "name": "SUNPHARMA",
+      "n": 50,
+      "hits": 28,
+      "always": 28,
+      "momentum": 24,
+      "historical": 28,
+      "calledUp": 50,
+      "trueUp": 28,
+      "brier": 0.2533502875300624,
+      "priorBrier": 0.250432262832572,
+      "logLoss": 0.7002567806897233,
+      "coverage": 0.76,
+      "width": 0.10773756403434763,
+      "mape": 0.034241770681467235,
+      "flatMape": 0.033273702744973765
+    }
+  ],
+  "years": [
+    {
+      "name": "2023",
+      "n": 10,
+      "hits": 6,
+      "always": 6,
+      "momentum": 3,
+      "historical": 6,
+      "calledUp": 10,
+      "trueUp": 6,
+      "brier": 0.25059967488004303,
+      "priorBrier": 0.24711327600107497,
+      "logLoss": 0.6946727820893621,
+      "coverage": 0.9,
+      "width": 0.13486543737313808,
+      "mape": 0.023330062180363587,
+      "flatMape": 0.023501837142885885
+    },
+    {
+      "name": "2024",
+      "n": 250,
+      "hits": 136,
+      "always": 135,
+      "momentum": 120,
+      "historical": 135,
+      "calledUp": 249,
+      "trueUp": 135,
+      "brier": 0.2497337065842643,
+      "priorBrier": 0.24973360655737717,
+      "logLoss": 0.6927577871128665,
+      "coverage": 0.852,
+      "width": 0.12895084535352258,
+      "mape": 0.035322510593797235,
+      "flatMape": 0.03468062495315794
+    },
+    {
+      "name": "2025",
+      "n": 240,
+      "hits": 138,
+      "always": 138,
+      "momentum": 113,
+      "historical": 138,
+      "calledUp": 240,
+      "trueUp": 138,
+      "brier": 0.24769795451951623,
+      "priorBrier": 0.24711504243930854,
+      "logLoss": 0.6885804740908809,
+      "coverage": 0.8208333333333333,
+      "width": 0.12209508408928317,
+      "mape": 0.03611823810531144,
+      "flatMape": 0.035466902915766776
+    }
+  ],
+  "regimes": [
+    {
+      "name": "Lower volatility",
+      "n": 450,
+      "hits": 245,
+      "always": 244,
+      "momentum": 204,
+      "historical": 244,
+      "calledUp": 449,
+      "trueUp": 244,
+      "brier": 0.25106132009784127,
+      "priorBrier": 0.25078347815700686,
+      "logLoss": 0.6954000893210273,
+      "coverage": 0.8377777777777777,
+      "width": 0.12203877153624625,
+      "mape": 0.035072620933706264,
+      "flatMape": 0.034153817619809484
+    },
+    {
+      "name": "High volatility",
+      "n": 50,
+      "hits": 35,
+      "always": 35,
+      "momentum": 32,
+      "historical": 35,
+      "calledUp": 50,
+      "trueUp": 35,
+      "brier": 0.22818676871043628,
+      "priorBrier": 0.22719158828271968,
+      "logLoss": 0.6493089637291845,
+      "coverage": 0.84,
+      "width": 0.1594347740445826,
+      "mape": 0.03899251990719702,
+      "flatMape": 0.040960267611762476
+    }
+  ],
+  "learners": [
+    {
+      "name": "ridge",
+      "hits": 268,
+      "brier": 0.2511577075386065
+    },
+    {
+      "name": "boosted",
+      "hits": 275,
+      "brier": 0.2515994847861234
+    },
+    {
+      "name": "neighbours",
+      "hits": 264,
+      "brier": 0.25252495387130497
+    }
+  ],
+  "calibration": [
+    {
+      "floor": 40,
+      "n": 1,
+      "expected": 0.49950194698150197,
+      "observed": 0
+    },
+    {
+      "floor": 50,
+      "n": 436,
+      "expected": 0.5600342249540469,
+      "observed": 0.5756880733944955
+    },
+    {
+      "floor": 60,
+      "n": 63,
+      "expected": 0.6123903924322267,
+      "observed": 0.4444444444444444
+    }
+  ],
+  "costs": [
+    {
+      "bps": 0,
+      "model": {
+        "entries": 499,
+        "net": 0.20303026987018447,
+        "drawdown": -0.1195382578290678
+      },
+      "always": {
+        "entries": 500,
+        "net": 0.20451315507111367,
+        "drawdown": -0.11953825782906813
+      }
+    },
+    {
+      "bps": 20,
+      "model": {
+        "entries": 499,
+        "net": 0.08902157387138021,
+        "drawdown": -0.14268743055907862
+      },
+      "always": {
+        "entries": 500,
+        "net": 0.09014973875637566,
+        "drawdown": -0.1426874305590783
+      }
+    },
+    {
+      "bps": 50,
+      "model": {
+        "entries": 499,
+        "net": -0.062406987765879496,
+        "drawdown": -0.1847856795717998
+      },
+      "always": {
+        "entries": 500,
+        "net": -0.06171354621710612,
+        "drawdown": -0.1847856795717997
+      }
+    },
+    {
+      "bps": 100,
+      "model": {
+        "entries": 499,
+        "net": -0.27019097616096144,
+        "drawdown": -0.2866256647700234
+      },
+      "always": {
+        "entries": 500,
+        "net": -0.2700142705603036,
+        "drawdown": -0.28662566477002305
+      }
+    }
+  ],
+  "buyHold": 0.20607594124323825,
+  "inputSHA256": "23da164e26e294ea2eb714d86339ac26c7a1caf55cd869cb64e9b6d655ba0ce8"
+}

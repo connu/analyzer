@@ -1,0 +1,400 @@
+{
+  "start": "2015-09-21",
+  "finish": "2023-10-31",
+  "periods": 200,
+  "overall": {
+    "n": 1000,
+    "hits": 513,
+    "always": 543,
+    "momentum": 525,
+    "historical": 520,
+    "calledUp": 852,
+    "trueUp": 454,
+    "brier": 0.25328707575700604,
+    "priorBrier": 0.25205555495834436,
+    "logLoss": 0.6998473573812116,
+    "coverage": 0.805,
+    "width": 0.1566324988044699,
+    "mape": 0.04856850599368314,
+    "flatMape": 0.047775972469946956
+  },
+  "low": -0.05500000000000003,
+  "high": -0.005999999999999998,
+  "symbols": [
+    {
+      "name": "AXISBANK",
+      "n": 200,
+      "hits": 105,
+      "always": 104,
+      "momentum": 95,
+      "historical": 104,
+      "calledUp": 197,
+      "trueUp": 103,
+      "brier": 0.2535280884056311,
+      "priorBrier": 0.2524563894114486,
+      "logLoss": 0.7003571628236694,
+      "coverage": 0.8,
+      "width": 0.1520745324831526,
+      "mape": 0.047132394277915095,
+      "flatMape": 0.046260527816282364
+    },
+    {
+      "name": "FEDERALBNK",
+      "n": 200,
+      "hits": 105,
+      "always": 109,
+      "momentum": 105,
+      "historical": 109,
+      "calledUp": 168,
+      "trueUp": 91,
+      "brier": 0.2516808342223971,
+      "priorBrier": 0.24960118583714053,
+      "logLoss": 0.6965153226173928,
+      "coverage": 0.815,
+      "width": 0.16855806959893474,
+      "mape": 0.05335918305948229,
+      "flatMape": 0.052476770840547395
+    },
+    {
+      "name": "ICICIBANK",
+      "n": 200,
+      "hits": 99,
+      "always": 107,
+      "momentum": 105,
+      "historical": 105,
+      "calledUp": 168,
+      "trueUp": 87,
+      "brier": 0.2530185318959543,
+      "priorBrier": 0.2510137664606289,
+      "logLoss": 0.6992444960516369,
+      "coverage": 0.825,
+      "width": 0.14725680803924052,
+      "mape": 0.042961376050535155,
+      "flatMape": 0.04256815068430976
+    },
+    {
+      "name": "TATASTEEL",
+      "n": 200,
+      "hits": 109,
+      "always": 123,
+      "momentum": 115,
+      "historical": 102,
+      "calledUp": 124,
+      "trueUp": 78,
+      "brier": 0.2483486406320409,
+      "priorBrier": 0.24750740728298876,
+      "logLoss": 0.689854787968033,
+      "coverage": 0.805,
+      "width": 0.17871441813118139,
+      "mape": 0.053707051926281946,
+      "flatMape": 0.053418120198557004
+    },
+    {
+      "name": "TECHM",
+      "n": 200,
+      "hits": 95,
+      "always": 100,
+      "momentum": 105,
+      "historical": 100,
+      "calledUp": 195,
+      "trueUp": 95,
+      "brier": 0.2598592836290068,
+      "priorBrier": 0.2596990257995164,
+      "logLoss": 0.7132650174453227,
+      "coverage": 0.78,
+      "width": 0.13655866576983963,
+      "mape": 0.045682524654201445,
+      "flatMape": 0.04415629281003811
+    }
+  ],
+  "years": [
+    {
+      "name": "2015",
+      "n": 35,
+      "hits": 9,
+      "always": 11,
+      "momentum": 22,
+      "historical": 8,
+      "calledUp": 23,
+      "trueUp": 4,
+      "brier": 0.27672428800806836,
+      "priorBrier": 0.280019311245057,
+      "logLoss": 0.7469021404207213,
+      "coverage": 0.9142857142857143,
+      "width": 0.18266574645798805,
+      "mape": 0.03747458722402332,
+      "flatMape": 0.03276894123687863
+    },
+    {
+      "name": "2016",
+      "n": 125,
+      "hits": 56,
+      "always": 62,
+      "momentum": 71,
+      "historical": 55,
+      "calledUp": 99,
+      "trueUp": 46,
+      "brier": 0.263649842137344,
+      "priorBrier": 0.26410913195377606,
+      "logLoss": 0.72072987725013,
+      "coverage": 0.776,
+      "width": 0.17713047080991262,
+      "mape": 0.05297772214552967,
+      "flatMape": 0.0513365776338819
+    },
+    {
+      "name": "2017",
+      "n": 125,
+      "hits": 60,
+      "always": 73,
+      "momentum": 65,
+      "historical": 62,
+      "calledUp": 94,
+      "trueUp": 51,
+      "brier": 0.25872736195107765,
+      "priorBrier": 0.25153586132760014,
+      "logLoss": 0.7108599539052772,
+      "coverage": 0.888,
+      "width": 0.155437507180473,
+      "mape": 0.041248984333234,
+      "flatMape": 0.03939191025117275
+    },
+    {
+      "name": "2018",
+      "n": 120,
+      "hits": 59,
+      "always": 59,
+      "momentum": 57,
+      "historical": 60,
+      "calledUp": 94,
+      "trueUp": 46,
+      "brier": 0.2531636157321777,
+      "priorBrier": 0.2519457751052585,
+      "logLoss": 0.6995653443765051,
+      "coverage": 0.8333333333333334,
+      "width": 0.15649230767267774,
+      "mape": 0.04566239339024944,
+      "flatMape": 0.044960151489743014
+    },
+    {
+      "name": "2019",
+      "n": 120,
+      "hits": 60,
+      "always": 68,
+      "momentum": 66,
+      "historical": 65,
+      "calledUp": 92,
+      "trueUp": 50,
+      "brier": 0.24999383364758357,
+      "priorBrier": 0.24850891897339425,
+      "logLoss": 0.6931610675836276,
+      "coverage": 0.825,
+      "width": 0.15049322559411618,
+      "mape": 0.041999975406600346,
+      "flatMape": 0.04200422208743772
+    },
+    {
+      "name": "2020",
+      "n": 130,
+      "hits": 85,
+      "always": 81,
+      "momentum": 74,
+      "historical": 81,
+      "calledUp": 118,
+      "trueUp": 77,
+      "brier": 0.24056774872046027,
+      "priorBrier": 0.24121380212101798,
+      "logLoss": 0.6741597813058043,
+      "coverage": 0.6692307692307692,
+      "width": 0.1469190514958923,
+      "mape": 0.07377535214853329,
+      "flatMape": 0.07491157185530098
+    },
+    {
+      "name": "2021",
+      "n": 120,
+      "hits": 69,
+      "always": 69,
+      "momentum": 50,
+      "historical": 69,
+      "calledUp": 120,
+      "trueUp": 69,
+      "brier": 0.24014781200501012,
+      "priorBrier": 0.24228783145211866,
+      "logLoss": 0.6732379816288471,
+      "coverage": 0.7416666666666667,
+      "width": 0.15432349839252976,
+      "mape": 0.04976499677605375,
+      "flatMape": 0.05017415911912744
+    },
+    {
+      "name": "2022",
+      "n": 125,
+      "hits": 65,
+      "always": 70,
+      "momentum": 67,
+      "historical": 70,
+      "calledUp": 112,
+      "trueUp": 61,
+      "brier": 0.25452414480768065,
+      "priorBrier": 0.25468768610588555,
+      "logLoss": 0.7025595425069491,
+      "coverage": 0.8,
+      "width": 0.1566218556203593,
+      "mape": 0.04889297100239688,
+      "flatMape": 0.04808003017995974
+    },
+    {
+      "name": "2023",
+      "n": 100,
+      "hits": 50,
+      "always": 50,
+      "momentum": 53,
+      "historical": 50,
+      "calledUp": 100,
+      "trueUp": 50,
+      "brier": 0.26018618364878476,
+      "priorBrier": 0.2547639680193496,
+      "logLoss": 0.7138061195825894,
+      "coverage": 0.9,
+      "width": 0.1463390798351221,
+      "mape": 0.032848561076395486,
+      "flatMape": 0.03082866503783267
+    }
+  ],
+  "regimes": [
+    {
+      "name": "High volatility",
+      "n": 491,
+      "hits": 263,
+      "always": 286,
+      "momentum": 272,
+      "historical": 270,
+      "calledUp": 408,
+      "trueUp": 233,
+      "brier": 0.24988615214821527,
+      "priorBrier": 0.24924079685343978,
+      "logLoss": 0.6929593664029454,
+      "coverage": 0.8065173116089613,
+      "width": 0.16450451809708883,
+      "mape": 0.052029801136177126,
+      "flatMape": 0.051695765723235705
+    },
+    {
+      "name": "Lower volatility",
+      "n": 509,
+      "hits": 250,
+      "always": 257,
+      "momentum": 253,
+      "historical": 250,
+      "calledUp": 444,
+      "trueUp": 221,
+      "brier": 0.25656773094741114,
+      "priorBrier": 0.25477077348390087,
+      "logLoss": 0.7064917651814628,
+      "coverage": 0.8035363457760314,
+      "width": 0.14903886133359356,
+      "mape": 0.04522961421575686,
+      "flatMape": 0.04399479665980002
+    }
+  ],
+  "learners": [
+    {
+      "name": "ridge",
+      "hits": 532,
+      "brier": 0.25433730363545204
+    },
+    {
+      "name": "boosted",
+      "hits": 493,
+      "brier": 0.2569415970368922
+    },
+    {
+      "name": "neighbours",
+      "hits": 488,
+      "brier": 0.26002351938545454
+    }
+  ],
+  "calibration": [
+    {
+      "floor": 30,
+      "n": 2,
+      "expected": 0.39272890977676034,
+      "observed": 0.5
+    },
+    {
+      "floor": 40,
+      "n": 146,
+      "expected": 0.4724473814780084,
+      "observed": 0.6027397260273972
+    },
+    {
+      "floor": 50,
+      "n": 788,
+      "expected": 0.5478947585241363,
+      "observed": 0.5342639593908629
+    },
+    {
+      "floor": 60,
+      "n": 64,
+      "expected": 0.6138879655288328,
+      "observed": 0.515625
+    }
+  ],
+  "costs": [
+    {
+      "bps": 0,
+      "model": {
+        "entries": 852,
+        "net": 3.0471057644053507,
+        "drawdown": -0.2754550498234646
+      },
+      "always": {
+        "entries": 1000,
+        "net": 4.173959080911113,
+        "drawdown": -0.3312999223709686
+      }
+    },
+    {
+      "bps": 20,
+      "model": {
+        "entries": 852,
+        "net": 1.883656896081776,
+        "drawdown": -0.28016868756504365
+      },
+      "always": {
+        "entries": 1000,
+        "net": 2.47696406161658,
+        "drawdown": -0.33679081492850105
+      }
+    },
+    {
+      "bps": 50,
+      "model": {
+        "entries": 852,
+        "net": 0.732437307593697,
+        "drawdown": -0.29030651585301137
+      },
+      "always": {
+        "entries": 1000,
+        "net": 0.9125810796161169,
+        "drawdown": -0.34756344451016696
+      }
+    },
+    {
+      "bps": 100,
+      "model": {
+        "entries": 852,
+        "net": -0.2611651915216152,
+        "drawdown": -0.5052467619637626
+      },
+      "always": {
+        "entries": 1000,
+        "net": -0.29652073973458726,
+        "drawdown": -0.5319192480497978
+      }
+    }
+  ],
+  "buyHold": 2.4822001190469942,
+  "inputSHA256": "961c0e43f067bebec3d534585fdd79cc79bba223709e5b5f10e25b88679bcf08"
+}

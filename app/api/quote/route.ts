@@ -1,3 +1,4 @@
+import { dailyRows } from "../../quotes";
 import archive from "../../archive.json";
 export async function GET(req: Request) {
   const s = new URL(req.url).searchParams.get("symbol") || "";
@@ -13,19 +14,10 @@ export async function GET(req: Request) {
         headers: { "User-Agent": "Mozilla/5.0" },
       },
     );
+    if (!r.ok) throw Error("Quote provider unavailable");
     const data = (await r.json()).chart.result[0];
-    const rows = data.timestamp
-      .map((t: number, i: number) => [
-        new Date((t + 19800) * 1000).toISOString().slice(0, 10),
-        data.indicators.quote[0].close[i],
-      ])
-      .filter(
-        ([d, p]: [string, number]) =>
-          Number.isFinite(p) &&
-          p > 0 &&
-          d < new Date(Date.now() - 10 * 3600000).toISOString().slice(0, 10),
-      );
-    if (rows.length >= 130 && data.meta.currency === "INR")
+    const rows = dailyRows(data, s);
+    if (rows.length >= 130)
       return Response.json({
         rows,
         name: data.meta.longName,

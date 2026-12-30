@@ -1,0 +1,221 @@
+.lab {
+  max-width: 1160px;
+  margin-bottom: 40px;
+  font-variant-numeric: tabular-nums;
+}
+.lab h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+}
+.lab p {
+  color: #596480;
+  line-height: 1.55;
+  margin: 12px 0 0;
+}
+.heading,
+.controls,
+.observed,
+.bar .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.heading {
+  margin: 34px 0 24px;
+}
+.heading p {
+  margin-top: 5px;
+}
+.heading a,
+.controls select {
+  background: white;
+  border: var(--border);
+  border-radius: 9px;
+  padding: 10px 14px;
+  font: 600 13px Arial;
+  color: var(--violet);
+}
+.controls select {
+  color: #26334a;
+  font-weight: 500;
+}
+.dataset {
+  padding: 4px;
+  background: #e9edf5;
+  border-radius: 12px;
+  width: fit-content;
+}
+.stats,
+.panels {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stats strong {
+  font-size: 29px;
+  display: block;
+  margin: 8px 0;
+  letter-spacing: -1px;
+}
+.stats section:first-child strong {
+  color: var(--violet);
+}
+.finding {
+  margin-bottom: 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: 14px;
+  background: #fff6e7;
+  border: 1px solid #f5dfbd;
+  padding: 17px 22px;
+  color: #81480f;
+}
+.finding svg {
+  flex-shrink: 0;
+}
+.finding p {
+  margin-top: 4px;
+  color: #695640;
+}
+.replayPlot {
+  position: relative;
+  margin: 20px 72px 0 0;
+  height: 270px;
+}
+.replayPlot svg {
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.timeline {
+  margin: 8px 72px 22px 0;
+  justify-content: space-between;
+  position: relative;
+}
+.timeline small:nth-child(2) {
+  position: absolute;
+  left: 74.36%;
+  transform: translateX(-50%);
+}
+.replay .legend span:nth-child(4):before {
+  border-color: #1d2945;
+}
+.observed {
+  border-top: var(--border);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+.observed b {
+  display: block;
+  font-size: 18px;
+  margin-top: 5px;
+}
+.lab table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.lab th,
+.lab td {
+  text-align: right;
+  padding: 11px 0;
+  border-bottom: var(--border);
+}
+.lab th {
+  color: #69758b;
+  font-size: 12px;
+}
+.lab th:first-child,
+.lab td:first-child {
+  text-align: left;
+}
+.bar {
+  margin: 22px 0;
+}
+.bar > div + div {
+  background: #edf0f5;
+  border-radius: 5px;
+  margin-top: 9px;
+}
+.bar i {
+  height: 8px;
+  background: #9caec6;
+  display: block;
+  border-radius: 5px;
+}
+.bar:first-of-type i {
+  background: var(--violet);
+}
+.lab .horizon {
+  gap: 0;
+}
+.lab .horizon button {
+  padding: 9px 5px;
+}
+@media (max-width: 900px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .panels {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .lab section {
+    padding: 16px;
+  }
+  .stats {
+    gap: 10px;
+  }
+  .stats strong {
+    font-size: 24px;
+  }
+  .dataset {
+    gap: 0;
+  }
+  .dataset button {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .controls,
+  .controls .row {
+    gap: 3px;
+  }
+  .controls select {
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+  .controls button {
+    padding: 8px 5px;
+    font-size: 12px;
+  }
+  .timeline small,
+  .replayPlot small {
+    font-size: 10px;
+  }
+  .timeline small:nth-child(2) {
+    left: 67%;
+  }
+  .replayPlot,
+  .timeline {
+    margin-right: 55px;
+  }
+  .replayPlot {
+    height: 205px;
+  }
+  .replay .legend {
+    gap: 8px;
+  }
+  .observed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}

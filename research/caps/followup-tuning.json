@@ -1,0 +1,197 @@
+{
+  "start": "2022-04-18",
+  "finish": "2024-04-24",
+  "n": 5000,
+  "always": 2762,
+  "trials": [
+    {
+      "features": "price",
+      "model": "ridge",
+      "scale": 0.25,
+      "hits": 2761,
+      "brier": 0.2492357368
+    },
+    {
+      "features": "ownership",
+      "model": "ridge",
+      "scale": 0.25,
+      "hits": 2759,
+      "brier": 0.2491486373
+    },
+    {
+      "features": "context",
+      "model": "ridge",
+      "scale": 0.25,
+      "hits": 2758,
+      "brier": 0.2492141897
+    },
+    {
+      "features": "context",
+      "model": "trees",
+      "scale": 0.25,
+      "hits": 2753,
+      "brier": 0.2492768845
+    },
+    {
+      "features": "price",
+      "model": "boost",
+      "scale": 0.25,
+      "hits": 2752,
+      "brier": 0.2492182225
+    },
+    {
+      "features": "context",
+      "model": "boost",
+      "scale": 0.25,
+      "hits": 2750,
+      "brier": 0.2492435203
+    },
+    {
+      "features": "price",
+      "model": "trees",
+      "scale": 0.25,
+      "hits": 2749,
+      "brier": 0.2493422794
+    },
+    {
+      "features": "ownership",
+      "model": "boost",
+      "scale": 0.25,
+      "hits": 2742,
+      "brier": 0.2492823275
+    },
+    {
+      "features": "ownership",
+      "model": "trees",
+      "scale": 0.25,
+      "hits": 2740,
+      "brier": 0.2491995688
+    },
+    {
+      "features": "price",
+      "model": "ridge",
+      "scale": 0.5,
+      "hits": 2735,
+      "brier": 0.2492032384
+    },
+    {
+      "features": "context",
+      "model": "ridge",
+      "scale": 0.5,
+      "hits": 2709,
+      "brier": 0.2491762474
+    },
+    {
+      "features": "price",
+      "model": "boost",
+      "scale": 0.5,
+      "hits": 2708,
+      "brier": 0.249194257
+    },
+    {
+      "features": "ownership",
+      "model": "ridge",
+      "scale": 0.5,
+      "hits": 2705,
+      "brier": 0.2490604514
+    },
+    {
+      "features": "price",
+      "model": "trees",
+      "scale": 0.5,
+      "hits": 2703,
+      "brier": 0.249442158
+    },
+    {
+      "features": "ownership",
+      "model": "trees",
+      "scale": 0.5,
+      "hits": 2692,
+      "brier": 0.2491722634
+    },
+    {
+      "features": "context",
+      "model": "boost",
+      "scale": 0.5,
+      "hits": 2689,
+      "brier": 0.2492513553
+    },
+    {
+      "features": "ownership",
+      "model": "boost",
+      "scale": 0.5,
+      "hits": 2687,
+      "brier": 0.2493295308
+    },
+    {
+      "features": "price",
+      "model": "boost",
+      "scale": 1.0,
+      "hits": 2682,
+      "brier": 0.2493143653
+    },
+    {
+      "features": "price",
+      "model": "ridge",
+      "scale": 1.0,
+      "hits": 2666,
+      "brier": 0.2492281387
+    },
+    {
+      "features": "context",
+      "model": "trees",
+      "scale": 0.5,
+      "hits": 2662,
+      "brier": 0.2493221519
+    },
+    {
+      "features": "ownership",
+      "model": "ridge",
+      "scale": 1.0,
+      "hits": 2650,
+      "brier": 0.2490682126
+    },
+    {
+      "features": "context",
+      "model": "boost",
+      "scale": 1.0,
+      "hits": 2645,
+      "brier": 0.249454572
+    },
+    {
+      "features": "ownership",
+      "model": "trees",
+      "scale": 1.0,
+      "hits": 2642,
+      "brier": 0.249331633
+    },
+    {
+      "features": "context",
+      "model": "ridge",
+      "scale": 1.0,
+      "hits": 2624,
+      "brier": 0.2492385695
+    },
+    {
+      "features": "ownership",
+      "model": "boost",
+      "scale": 1.0,
+      "hits": 2622,
+      "brier": 0.2496131672
+    },
+    {
+      "features": "price",
+      "model": "trees",
+      "scale": 1.0,
+      "hits": 2618,
+      "brier": 0.2498093153
+    },
+    {
+      "features": "context",
+      "model": "trees",
+      "scale": 1.0,
+      "hits": 2614,
+      "brier": 0.2496124376
+    }
+  ]
+}

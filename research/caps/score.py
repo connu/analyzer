@@ -3,7 +3,7 @@
 import json
 import numpy as np
 import pandas as pd
-from prepare import HERE, DATES
+from prepare import HERE, DATES, CACHE
 
 PUBLIC = HERE.parents[1] / "public" / "research"
 
@@ -54,7 +54,13 @@ def stress(d, cost, model):
     )
 
 
-def publish(df, winner):
+def publish(df, winner, probe=None):
+    prefix = "caps" if probe is None else "followup"
+    dates = (
+        DATES
+        if probe is None
+        else np.array(json.loads((CACHE / "calendar.json").read_text()))
+    )
     for name in ("price", "context", "ownership"):
         df[name + "P"] = df[name + "_" + winner["model"]]
     df["probability"] = df[winner["features"] + "P"]
@@ -86,15 +92,26 @@ def publish(df, winner):
             for c in (0, 20, 50, 100)
         ],
     )
+    if probe is not None:
+        for name in ("price", "context", "ownership"):
+            probe[name + "P"] = probe[name + "_" + winner["model"]]
+        probe["probability"] = probe[winner["features"] + "P"]
+        probe["hit"] = (probe.probability > 0.5) == (probe.actual > probe.close)
+        probe["momentum"] = probe.r10 > 0
+        stats["aurionpro"] = metrics(probe)
+        stats["lenskart"] = metrics(df[df.symbol == "LENSKART"])
+        df = pd.concat([df, probe], ignore_index=True)
     print(json.dumps(stats, indent=2))
-    (HERE / "results.json").write_text(
+    (HERE / ("results.json" if probe is None else "followup-results.json")).write_text(
         json.dumps(stats, indent=2, allow_nan=False) + "\n"
     )
     columns = "symbol size origin end close entry actual probability hit priceP contextP ownershipP rate momentum trainThrough filing previous fii dii dfii ddii".split()
     df.loc[df.hasFiling == 0, ["fii", "dii"]] = np.nan
     df.loc[df.hasPair == 0, ["dfii", "ddii"]] = np.nan
     df[["dfii", "ddii"]] = df[["dfii", "ddii"]].round(4)
-    df[columns].to_csv(PUBLIC / "caps.csv", index=False)
+    df[columns].iloc[:5000].to_csv(PUBLIC / (prefix + ".csv"), index=False)
+    if probe is not None:
+        df[columns].iloc[5000:].to_csv(PUBLIC / "aurionpro.csv", index=False)
     # Keep price sequences separate from the inference matrix for interactive replay.
     paths = []
     for r in df.itertuples():
@@ -102,9 +119,9 @@ def publish(df, winner):
         if not np.isfinite(prices).all() or len(prices) != 40:
             raise ValueError(r.symbol)
         paths.append(prices)
-    (PUBLIC / "caps-paths.json").write_text(
+    (PUBLIC / (prefix + "-paths.json")).write_text(
         json.dumps(
-            dict(calendar=DATES[-530:].tolist(), prices=paths), separators=(",", ":")
+            dict(calendar=dates[-530:].tolist(), prices=paths), separators=(",", ":")
         )
         + "\n"
     )

@@ -1,0 +1,7 @@
+nse.json is a modified subset of BhaktijPatil/NSE-stock-market-historical-data
+https://github.com/BhaktijPatil/NSE-stock-market-historical-data/tree/1743aef9276dce33811185d34bb6d844fd713cb1
+Apache License 2.0 (see ARCHIVE-LICENSE.txt)
+Changes: selected dates and Close for five symbols, excluded zero-volume rows,
+aligned the final 3,260 observations to 31 October 2023 and converted CSV to JSON.
+Prices reflect the historical adjustments in the source, not nominal historical quotes.
+The upstream project license does not guarantee exchange redistribution rights.

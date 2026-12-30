@@ -507,3 +507,11 @@ dialog::backdrop {
     transform: rotate(360deg);
   }
 }
+.breakdown summary {
+  cursor: pointer;
+  color: var(--violet);
+  font-weight: bold;
+  margin-top: 16px;
+  font-size: 13px;
+  padding-bottom: 6px;
+}

@@ -22,8 +22,12 @@ test("swing requires three subsequent observations", () => {
   assert.deepEqual(pivots([1, 2, 3, 4, 3, 2, 1]), [{ i: 3, high: true }]);
 });
 test("outcomes use completed matches only", () => {
-  assert.equal(predict([...rising, 1], 10).path[10].up, 1);
-  assert.equal(predict(rising.toReversed(), 10).path[10].up, 0);
+  const up = predict([...rising, 1], 10);
+  assert.equal(up.rate, 1);
+  assert.ok(up.path[10].up > 0.95 && up.path[10].up < 1);
+  const down = predict(rising.toReversed(), 10);
+  assert.equal(down.rate, 0);
+  assert.ok(down.path[10].up < 0.05 && down.path[10].up > 0);
 });
 test("every sample supports all horizons with ordered bands and anchored paths", () => {
   for (const rows of Object.values(archive))

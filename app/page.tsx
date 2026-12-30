@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import {
   Activity,
   Search,
@@ -15,7 +15,7 @@ import {
   ArrowUpRight,
   ArrowDownRight,
 } from "lucide-react";
-import { predict, pivots } from "./model";
+import { predict, pivots, studies as computeStudies } from "./model";
 const stocks: Record<string, string> = {
   AXISBANK: "Axis Bank",
   TATASTEEL: "Tata Steel",
@@ -143,23 +143,25 @@ export default function Home() {
         </button>
         <h2>Forecast methodology</h2>
         <p>
-          We compare the latest daily close with earlier setups in the same
-          stock using RSI, Bollinger position, relative volatility and 5- and
-          20-close returns. The 40 closest matches by scaled Euclidean distance
-          must have completed their entire forecast window before the latest
-          close.
+          Each setup uses 30 closes. We calculate momentum, volatility, trend
+          efficiency, RSI and Bollinger features. Each forecast fits three
+          classifiers to up to 1,260 closes from this ticker. All training
+          outcomes must end before the last close. Windows crossing gaps over
+          seven days are excluded.
         </p>
         <p>
-          The dotted line is the median at each step after rebasing each match
-          to the starting price. The shaded fan covers the middle 32 of 40
-          outcomes. Up counts strictly higher final closes. Flat outcomes are
-          grouped with down.
+          We average ridge logistic regression, gradient-boosted trees and
+          nearest neighbours, then shrink halfway toward the smoothed historical
+          up rate. A probability above 50% calls up. Other calls include flat
+          closes. Model estimates can be wrong and are not calibrated trading
+          signals.
         </p>
         <p>
-          Matches may overlap. These frequencies are uncalibrated and have no
-          demonstrated trading edge. Price data may have missing sessions and
-          corporate actions. Windows crossing gaps over seven days are excluded
-          from matching.
+          The dotted path shows pointwise medians from rebased historical
+          returns, weighted to match the final direction estimate when both
+          outcomes exist. Shading spans weighted 10th to 90th percentiles at
+          each step. The whole path can leave this range. Training windows
+          overlap.
         </p>
         <h3>Chart studies</h3>
         <p>
@@ -197,9 +199,21 @@ function Dashboard({
     last = p.length - 1,
     price = p[last],
     change = price - p[last - 1];
-  const { path, indicators } = predict(p, h, dates),
+  const indicators = useMemo(
+    () => computeStudies(q.rows.map((r) => r[1])),
+    [q],
+  );
+  const { path, votes, count, rate } = useMemo(
+      () =>
+        predict(
+          q.rows.map((r) => r[1]),
+          h,
+          q.rows.map((r) => r[0]),
+        ),
+      [q, h],
+    ),
     end = path[h],
-    up = Math.round(end.up * 200) / 2;
+    up = Math.round(end.up * 1000) / 10;
   const cutoff = new Date(dates[last]);
   cutoff.setUTCMonth(cutoff.getUTCMonth() - n);
   const start = Math.max(
@@ -499,7 +513,7 @@ function Dashboard({
                 }}
               >
                 <div>
-                  {Math.max(up, 100 - up)}%
+                  {Number(Math.max(up, 100 - up).toFixed(1))}%
                   <small>
                     {up === 50 ? "Even" : up > 50 ? "Up" : "Down / flat"}
                   </small>
@@ -512,7 +526,7 @@ function Dashboard({
                 </b>
                 <b className="red">
                   <TrendingDown />
-                  Down / flat {100 - up}%
+                  Down / flat {Number((100 - up).toFixed(1))}%
                 </b>
               </div>
             </div>
@@ -527,9 +541,26 @@ function Dashboard({
               </strong>
             </div>
             <small>
-              Based on 40 similar setups · {h} {h === 1 ? "close" : "closes"}{" "}
-              ahead
+              {count.toLocaleString("en-IN")} training windows · {h}{" "}
+              {h === 1 ? "close" : "closes"} ahead
             </small>
+            <details className="breakdown">
+              <summary>Model estimates · P(up)</summary>
+              {[
+                ["Ridge logistic", votes.ridge],
+                ["Boosted trees", votes.boosted],
+                ["Nearest neighbours", votes.neighbours],
+                ["Training up rate", rate],
+              ].map(([k, v]) => (
+                <div key={k} className="metric">
+                  {k}
+                  <strong>{(100 * Number(v)).toFixed(1)}%</strong>
+                </div>
+              ))}
+              <small>
+                The blend shrinks halfway toward the smoothed training rate.
+              </small>
+            </details>
           </section>
           <section>
             <h2>
@@ -568,7 +599,7 @@ function Dashboard({
             ? " · Yahoo unavailable · Gaps in history"
             : ""}
         </span>
-        <span>Historical frequencies only · Not investment advice</span>
+        <span>Research model · Not investment advice</span>
       </footer>
     </>
   );

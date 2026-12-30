@@ -5,7 +5,9 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "test": "node --experimental-strip-types --test tests/*.mjs"
+    "test": "node --experimental-strip-types --test tests/*.mjs",
+    "backtest": "node research/run.mjs",
+    "backtest:later": "node research/run.mjs --later"
   },
   "dependencies": {
     "lucide-react": "^1.97.0",
@@ -19,5 +21,6 @@
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.10.3",
     "typescript": "^5.9.3"
-  }
+  },
+  "type": "module"
 }

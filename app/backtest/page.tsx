@@ -62,6 +62,11 @@ export default function Backtest() {
             Download cases
           </a>
         </div>
+        <p style={{ marginBottom: 16 }}>
+          <Link href="/backtest/caps">
+            Mid &amp; large caps · Compare two 5,000-call studies →
+          </Link>
+        </p>
         <div className="row dataset">
           {["Primary · 1,000 calls", "Later · 500 calls"].map((name, i) => (
             <button

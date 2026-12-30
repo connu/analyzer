@@ -5,3 +5,22 @@ Changes: selected dates and Close for five symbols, excluded zero-volume rows,
 aligned the final 3,260 observations to 31 October 2023 and converted CSV to JSON.
 Prices reflect the historical adjustments in the source, not nominal historical quotes.
 The upstream project license does not guarantee exchange redistribution rights.
+
+Mid-cap and large-cap study
+--------------------------
+caps.csv and caps-paths.json use the BhaktijPatil source and Apache license
+above. followup.csv, followup-paths.json and aurionpro.csv use selected daily
+observations from partha186/NSE_daily_data, release commit
+https://github.com/partha186/NSE_daily_data/tree/3195d5f1f936d21dbcdadef02dcefaa132999cda
+See DAILY-LICENSE.txt (upstream GPL v3). Inputs were filtered by symbol and
+date, segmented into 30+10 windows and combined with model outputs. Chart prices
+were rounded. Scripts to regenerate these modifications: research/caps/.
+Only data through 15 May 2026 were used from this archive.
+
+All five files draw on index and shareholding data from
+https://github.com/yurukatsu/nse-historical-membership/tree/6695e8468c42ed5222265a5078a53a298cec88f7
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/ (MEMBERSHIP-LICENSE.txt).
+Underlying source: NSE press releases / NSE Exchange circulars (publicly published)
+and NSE shareholding disclosures. Changes include filtering by date, computing
+as-of size labels and quarter-on-quarter changes, and joining to forecast cases.
+No affiliation or endorsement is implied.

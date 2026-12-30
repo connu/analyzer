@@ -172,7 +172,10 @@ export default function Home() {
         </div>
         <div className="caution">
           <b>Research only</b> The 10-close model scored 51.3% vs 54.3% for
-          always-up. <Link href="/backtest">Replay 1,000 calls →</Link>
+          always-up.{" "}
+          <Link href="/backtest/caps">
+            Mid &amp; large caps · 2 × 5,000 calls →
+          </Link>
         </div>
         {quote ? (
           <Dashboard

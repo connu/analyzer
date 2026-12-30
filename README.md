@@ -1,5 +1,7 @@
 # Trendline · NSE research dashboard
 
+**New study** · [Mid- and large-cap results](research/caps/README.md) · [Open the local replay](http://localhost:3000/backtest/caps). Two separate 5,000-case tests missed the 70% target. The later model scored 50.36% versus 50.38% for always-up.
+
 Next.js and TypeScript. Compare probabilistic stock forecasts with realized prices. The main ten-close experiment got **513/1,000 directions right**, versus **543/1,000** from always predicting up. Treat this as a research tool. These tests provide no basis to risk capital on the signals.
 
 [Read the findings](research/REPORT.md) · [Frozen protocol](research/PROTOCOL.md) · [All 1,000 cases](public/research/primary.csv) · [Later 500 cases](public/research/later.csv)

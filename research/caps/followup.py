@@ -2,22 +2,30 @@
 
 import argparse
 import json
-from train import HERE, CACHE, PRICE, FOLD, build, split, validate
+
+# Establish thread limits before loading the numerical libraries.
+from train import CACHE, FOLD, HERE, PRICE, build, split, validate
+
+# isort: split
 import numpy as np
 import pandas as pd
+from score import publish
 from sklearn.ensemble import ExtraTreesRegressor, HistGradientBoostingRegressor
 from sklearn.linear_model import Ridge
-from score import publish
 
 PRICE_RANKS = PRICE[1:]
-FLOW = (
-    PRICE_RANKS
-    + " volumeSpike volumeTrend signedFlow volReturn delivery deliveryChange".split()
-)
+FLOW = PRICE_RANKS + [
+    "volumeSpike",
+    "volumeTrend",
+    "signedFlow",
+    "volReturn",
+    "delivery",
+    "deliveryChange",
+]
 RANKS = {
     "price": PRICE_RANKS,
     "context": FLOW,
-    "ownership": FLOW + " fii dii dfii ddii age".split(),
+    "ownership": FLOW + ["fii", "dii", "dfii", "ddii", "age"],
 }
 FLAGS = {
     "price": ["mid"],
@@ -129,15 +137,15 @@ def run(panel, config=None):
                     if not p.between(0, 1).all():
                         raise ValueError("Invalid prediction")
                     trials.append(
-                        dict(
-                            features=features,
-                            model=model,
-                            scale=scale,
-                            hits=int(((p > 0.5) == actual).sum()),
-                            brier=round(
+                        {
+                            "features": features,
+                            "model": model,
+                            "scale": scale,
+                            "hits": int(((p > 0.5) == actual).sum()),
+                            "brier": round(
                                 float(((p - actual.astype(float)) ** 2).mean()), 10
                             ),
-                        )
+                        }
                     )
         trials.sort(
             key=lambda r: (
@@ -148,13 +156,13 @@ def run(panel, config=None):
                 r["scale"],
             )
         )
-        tuning = dict(
-            start=primary.origin.min(),
-            finish=primary.end.max(),
-            n=len(primary),
-            always=int(actual.sum()),
-            trials=trials,
-        )
+        tuning = {
+            "start": primary.origin.min(),
+            "finish": primary.end.max(),
+            "n": len(primary),
+            "always": int(actual.sum()),
+            "trials": trials,
+        }
         (HERE / "followup-tuning.json").write_text(json.dumps(tuning, indent=2) + "\n")
         print(pd.DataFrame(trials).to_string(index=False))
     else:

@@ -1,0 +1,294 @@
+{
+  "start": "2024-05-09",
+  "finish": "2026-05-15",
+  "winner": {
+    "features": "price",
+    "model": "ridge",
+    "scale": 0.25,
+    "hits": 2761,
+    "brier": 0.2492357368
+  },
+  "overall": {
+    "n": 5000,
+    "names": 279,
+    "hits": 2518,
+    "always": 2519,
+    "momentum": 2388,
+    "base": 2519,
+    "calls": 4997,
+    "trueUp": 2517,
+    "brier": 0.250876226021956,
+    "priorBrier": 0.2529289991406134,
+    "coverage": 4836,
+    "pairs": 4739,
+    "price": 2518,
+    "context": 2521,
+    "ownership": 2523
+  },
+  "sizes": [
+    {
+      "name": "Large",
+      "n": 2500,
+      "names": 109,
+      "hits": 1285,
+      "always": 1285,
+      "momentum": 1182,
+      "base": 1285,
+      "calls": 2500,
+      "trueUp": 1285,
+      "brier": 0.25048199044860275,
+      "priorBrier": 0.25188924269696183,
+      "coverage": 2436,
+      "pairs": 2396,
+      "price": 1285,
+      "context": 1285,
+      "ownership": 1286
+    },
+    {
+      "name": "Mid",
+      "n": 2500,
+      "names": 199,
+      "hits": 1233,
+      "always": 1234,
+      "momentum": 1206,
+      "base": 1234,
+      "calls": 2497,
+      "trueUp": 1232,
+      "brier": 0.2512704615953092,
+      "priorBrier": 0.253968755584265,
+      "coverage": 2400,
+      "pairs": 2343,
+      "price": 1233,
+      "context": 1236,
+      "ownership": 1237
+    }
+  ],
+  "years": [
+    {
+      "name": "2024",
+      "n": 1700,
+      "names": 249,
+      "hits": 858,
+      "always": 858,
+      "momentum": 869,
+      "base": 858,
+      "calls": 1700,
+      "trueUp": 858,
+      "brier": 0.2517000033786872,
+      "priorBrier": 0.2545864214289874,
+      "coverage": 1621,
+      "pairs": 1601,
+      "price": 858,
+      "context": 858,
+      "ownership": 858
+    },
+    {
+      "name": "2025",
+      "n": 2500,
+      "names": 254,
+      "hits": 1301,
+      "always": 1301,
+      "momentum": 1141,
+      "base": 1301,
+      "calls": 2500,
+      "trueUp": 1301,
+      "brier": 0.25007972444431215,
+      "priorBrier": 0.2516067117942916,
+      "coverage": 2439,
+      "pairs": 2376,
+      "price": 1301,
+      "context": 1301,
+      "ownership": 1300
+    },
+    {
+      "name": "2026",
+      "n": 800,
+      "names": 240,
+      "hits": 359,
+      "always": 360,
+      "momentum": 378,
+      "base": 360,
+      "calls": 797,
+      "trueUp": 358,
+      "brier": 0.2516147665690389,
+      "priorBrier": 0.25353912473507423,
+      "coverage": 776,
+      "pairs": 762,
+      "price": 359,
+      "context": 362,
+      "ownership": 365
+    }
+  ],
+  "disclosures": [
+    {
+      "name": "Missing pair",
+      "n": 261,
+      "names": 78,
+      "hits": 131,
+      "always": 131,
+      "momentum": 123,
+      "base": 131,
+      "calls": 261,
+      "trueUp": 131,
+      "brier": 0.2512297336620812,
+      "priorBrier": 0.2545186422717996,
+      "coverage": 97,
+      "pairs": 0,
+      "price": 131,
+      "context": 131,
+      "ownership": 131
+    },
+    {
+      "name": "Two quarters",
+      "n": 4739,
+      "names": 271,
+      "hits": 2387,
+      "always": 2388,
+      "momentum": 2265,
+      "base": 2388,
+      "calls": 4736,
+      "trueUp": 2386,
+      "brier": 0.2508567566203791,
+      "priorBrier": 0.25284144968772465,
+      "coverage": 4739,
+      "pairs": 4739,
+      "price": 2387,
+      "context": 2390,
+      "ownership": 2392
+    }
+  ],
+  "calibration": [
+    {
+      "name": "40",
+      "n": 3,
+      "names": 3,
+      "hits": 1,
+      "always": 2,
+      "momentum": 2,
+      "base": 2,
+      "calls": 0,
+      "trueUp": 0,
+      "brier": 0.25022174575526385,
+      "priorBrier": 0.24216428801950243,
+      "coverage": 3,
+      "pairs": 3,
+      "price": 1,
+      "context": 1,
+      "ownership": 2
+    },
+    {
+      "name": "50",
+      "n": 4997,
+      "names": 279,
+      "hits": 2517,
+      "always": 2517,
+      "momentum": 2386,
+      "base": 2517,
+      "calls": 4997,
+      "trueUp": 2517,
+      "brier": 0.2508766189458703,
+      "priorBrier": 0.2529354618449086,
+      "coverage": 4833,
+      "pairs": 4736,
+      "price": 2517,
+      "context": 2520,
+      "ownership": 2521
+    }
+  ],
+  "gap": [
+    -0.001,
+    0.0002
+  ],
+  "filingGap": [
+    -0.0022,
+    0.0036000000000000003
+  ],
+  "costs": [
+    {
+      "bps": 0,
+      "model": {
+        "net": 0.15424202633000483,
+        "drawdown": -0.17203655968552833,
+        "trades": 4997
+      },
+      "always": {
+        "net": 0.15494128812598285,
+        "drawdown": -0.17203655968552833,
+        "trades": 5000
+      }
+    },
+    {
+      "bps": 20,
+      "model": {
+        "net": 0.04460253234946343,
+        "drawdown": -0.19038912737087432,
+        "trades": 4997
+      },
+      "always": {
+        "net": 0.04517271011766888,
+        "drawdown": -0.19038912737087432,
+        "trades": 5000
+      }
+    },
+    {
+      "bps": 50,
+      "model": {
+        "net": -0.10097966315000662,
+        "drawdown": -0.2696341610922074,
+        "trades": 4997
+      },
+      "always": {
+        "net": -0.100570248508556,
+        "drawdown": -0.27013054572285355,
+        "trades": 5000
+      }
+    },
+    {
+      "bps": 100,
+      "model": {
+        "net": -0.30064704306375645,
+        "drawdown": -0.39426107502630514,
+        "trades": 4997
+      },
+      "always": {
+        "net": -0.3004348129195956,
+        "drawdown": -0.39470685219948376,
+        "trades": 5000
+      }
+    }
+  ],
+  "aurionpro": {
+    "n": 50,
+    "names": 1,
+    "hits": 20,
+    "always": 20,
+    "momentum": 24,
+    "base": 20,
+    "calls": 50,
+    "trueUp": 20,
+    "brier": 0.2541150918053213,
+    "priorBrier": 0.2611224272960834,
+    "coverage": 49,
+    "pairs": 37,
+    "price": 20,
+    "context": 20,
+    "ownership": 20
+  },
+  "lenskart": {
+    "n": 3,
+    "names": 1,
+    "hits": 1,
+    "always": 1,
+    "momentum": 1,
+    "base": 1,
+    "calls": 3,
+    "trueUp": 1,
+    "brier": 0.2538139514018689,
+    "priorBrier": 0.2591311462292985,
+    "coverage": 2,
+    "pairs": 2,
+    "price": 1,
+    "context": 1,
+    "ownership": 2
+  }
+}

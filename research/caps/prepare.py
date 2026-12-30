@@ -1,8 +1,8 @@
 """Build as-of feature rows. Only the labels and fill fields read beyond t."""
 
 import hashlib
-import json
 import io
+import json
 import os
 import urllib.request
 from pathlib import Path
@@ -29,9 +29,19 @@ FILES = {
     ),
 }
 INDEX = {"Nifty 100": "Large", "Nifty Midcap 150": "Mid"}
-OLD = set(
-    "AXISBANK FEDERALBNK ICICIBANK TATASTEEL TECHM INFY ASIANPAINT SBIN TCS RELIANCE SUNPHARMA".split()
-)
+OLD = {
+    "AXISBANK",
+    "FEDERALBNK",
+    "ICICIBANK",
+    "TATASTEEL",
+    "TECHM",
+    "INFY",
+    "ASIANPAINT",
+    "SBIN",
+    "TCS",
+    "RELIANCE",
+    "SUNPHARMA",
+}
 DATES = np.array(
     json.loads((HERE.parents[1] / "public/research/nse.json").read_text())["dates"]
 )
@@ -210,7 +220,7 @@ def build(recent=False):
         day = str(dates[t])
         active = members(index, day)
         if recent:
-            extra = pd.DataFrame([dict(symbol="AURIONPRO", index_name="Outside")])
+            extra = pd.DataFrame([{"symbol": "AURIONPRO", "index_name": "Outside"}])
             active = pd.concat([active, extra], ignore_index=True)
         records = []
         for row in active.itertuples():

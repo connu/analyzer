@@ -2,11 +2,12 @@
 
 import unittest
 from types import SimpleNamespace
-from train import split, FEATURES
-from prepare import filing_asof, members, technical
-from followup import rank_inputs, RANKS
-import pandas as pd
+
 import numpy as np
+import pandas as pd
+from followup import RANKS, rank_inputs
+from prepare import filing_asof, members, technical
+from train import FEATURES, split
 
 
 def record(quarter, arrival, fii, dii):
@@ -34,11 +35,11 @@ class PointInTime(unittest.TestCase):
 
     def test_membership_end_is_exclusive(self):
         d = pd.DataFrame(
-            dict(
-                symbol=["A", "B", "C", "C"],
-                valid_from=[1, 2, 1, 1],
-                valid_to=[2, 3, 4, 4],
-            )
+            {
+                "symbol": ["A", "B", "C", "C"],
+                "valid_from": [1, 2, 1, 1],
+                "valid_to": [2, 3, 4, 4],
+            }
         )
         self.assertEqual(list(members(d, 2).symbol), ["B"])
 

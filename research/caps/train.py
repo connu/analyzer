@@ -11,23 +11,46 @@ for key in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import numpy as np
 import pandas as pd
+from prepare import CACHE, HERE, OLD, N, build
+from sklearn.ensemble import ExtraTreesClassifier, HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import HistGradientBoostingClassifier, ExtraTreesClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
-from prepare import HERE, CACHE, N, OLD, build
 
-PRICE = (
-    "mid r1 r3 r5 r10 r20 r29 rsi boll width vol shortVol drawdown efficiency".split()
-)
-CONTEXT = (
-    PRICE
-    + " volumeSpike volumeTrend signedFlow volReturn market_r5 relative_r5 market_r20 relative_r20 market_vol relative_vol breadth".split()
-)
+PRICE = [
+    "mid",
+    "r1",
+    "r3",
+    "r5",
+    "r10",
+    "r20",
+    "r29",
+    "rsi",
+    "boll",
+    "width",
+    "vol",
+    "shortVol",
+    "drawdown",
+    "efficiency",
+]
+CONTEXT = PRICE + [
+    "volumeSpike",
+    "volumeTrend",
+    "signedFlow",
+    "volReturn",
+    "market_r5",
+    "relative_r5",
+    "market_r20",
+    "relative_r20",
+    "market_vol",
+    "relative_vol",
+    "breadth",
+]
 FEATURES = {
     "price": PRICE,
     "context": CONTEXT,
-    "ownership": CONTEXT + " hasFiling hasPair fii dii dfii ddii age".split(),
+    "ownership": CONTEXT
+    + ["hasFiling", "hasPair", "fii", "dii", "dfii", "ddii", "age"],
 }
 CONFIGS = ["logit-0.001", "logit-0.1", "hist-5", "hist-15", "extra-40", "extra-160"]
 PREDICTORS = [*CONFIGS, "blend"]
@@ -76,7 +99,7 @@ def split(panel, b):
 
 
 def fold(args):
-    b, fit, test, model = args
+    _b, fit, test, model = args
     y = (fit.actual > fit.close).to_numpy(dtype=int)
     test["trainThrough"] = fit.end.max()
     test["rate"] = float(y.mean())
@@ -137,21 +160,21 @@ def tune(df):
             if not np.isfinite(p).all():
                 raise ValueError(model)
             table.append(
-                dict(
-                    features=features,
-                    model=model,
-                    hits=int(((p > 0.5) == y).sum()),
-                    brier=round(float(np.mean((p - y) ** 2)), 10),
-                )
+                {
+                    "features": features,
+                    "model": model,
+                    "hits": int(((p > 0.5) == y).sum()),
+                    "brier": round(float(np.mean((p - y) ** 2)), 10),
+                }
             )
     table.sort(key=lambda r: (-r["hits"], r["brier"], r["features"], r["model"]))
-    return dict(
-        start=df.origin.min(),
-        finish=df.end.max(),
-        n=len(y),
-        always=int(y.sum()),
-        trials=table,
-    )
+    return {
+        "start": df.origin.min(),
+        "finish": df.end.max(),
+        "n": len(y),
+        "always": int(y.sum()),
+        "trials": table,
+    }
 
 
 if __name__ == "__main__":
